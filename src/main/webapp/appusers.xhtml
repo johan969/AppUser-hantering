@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:ui="jakarta.faces.facelets"> <h:head>
+    <title>AppUser</title>
+</h:head>
+<h:body>
+    <h1>Lägg till ny användare</h1>
+    <h:form id="appUserForm">
+        <h:outputLabel for="username" value="Användarnamn: " />
+        <h:inputText id="username" value="#{appUserBean.username}"/>
+        <br/>
+        <h:outputLabel for="password" value="Lösenord: " />
+        <h:inputSecret id="password" value="#{appUserBean.password}"/>
+        <br/>
+        <h:commandButton value="Save User" action="#{appUserBean.saveAppUser}" />
+        <h:commandButton value="Home" action= "home?faces-redirect=true"/>
+    </h:form>
+
+    <hr/>
+
+    <h1>Se alla användare</h1>
+    <ul>
+        <ui:repeat value="#{appUserBean.appUsers}" var="u">
+            <li>
+                <strong>ID:</strong> #{u.id} |
+                <strong>Användarnamn:</strong> #{u.username}
+            </li>
+        </ui:repeat>
+    </ul>
+
+
+</h:body>
+</html>
